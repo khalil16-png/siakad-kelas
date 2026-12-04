@@ -1,6 +1,7 @@
 <?php
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\UserController;
 Route::view('/', 'home');
 Route::middleware('guest')->group(function () {
     Route::get('/login',[AuthController::class,'form'])->name('login');
@@ -10,3 +11,8 @@ Route::post('/logout',[AuthController::class,'logout'])
     ->middleware('auth')->name('logout');
 Route::view('/dashboard','dashboard')->middleware('auth')
     ->name('dashboard');
+Route::middleware(['auth','role:admin'])->prefix('admin')
+    ->group(function () {
+    Route::get('/users',[UserController::class,'index'])->name('users.index');
+    Route::post('/users',[UserController::class,'store'])->name('users.store');
+});
