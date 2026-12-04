@@ -1,3 +1,12 @@
 <?php
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AuthController;
 Route::view('/', 'home');
+Route::middleware('guest')->group(function () {
+    Route::get('/login',[AuthController::class,'form'])->name('login');
+    Route::post('/login',[AuthController::class,'login'])->name('login.submit');
+});
+Route::post('/logout',[AuthController::class,'logout'])
+    ->middleware('auth')->name('logout');
+Route::view('/dashboard','dashboard')->middleware('auth')
+    ->name('dashboard');
