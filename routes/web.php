@@ -3,6 +3,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\CourseController;
+use App\Http\Controllers\OfferingController;
 Route::view('/', 'home');
 Route::middleware('guest')->group(function () {
     Route::get('/login',[AuthController::class,'form'])->name('login');
@@ -18,4 +19,8 @@ Route::middleware(['auth','role:admin'])->prefix('admin')
     Route::post('/users',[UserController::class,'store'])->name('users.store');
     Route::resource('courses',CourseController::class)
         ->only(['index','store','edit','update','destroy']);
+    Route::get('/offerings',[OfferingController::class,'index'])
+        ->name('offerings.index');
+    Route::post('/offerings',[OfferingController::class,'store'])
+        ->name('offerings.store');
 });
